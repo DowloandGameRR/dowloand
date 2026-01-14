@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamSave - YouTube Downloader</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 30px;
+            border: none;
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 1rem;
+        }
+
+        input::placeholder {
+            color: #ddd;
+        }
+
+        .options {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-video { background-color: #ff4757; color: white; }
+        .btn-audio { background-color: #2ed573; color: white; }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            filter: brightness(1.1);
+        }
+
+        .footer {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1><i class="fab fa-youtube"></i> StreamSave</h1>
+        <p style="margin-bottom: 20px;">Linkinizi yapıştırın ve formatı seçin</p>
+
+        <div class="input-group">
+            <input type="text" id="urlInput" placeholder="https://www.youtube.com/watch?v=...">
+        </div>
+
+        <div class="options">
+            <button class="btn btn-video" onclick="download('video')">
+                <i class="fas fa-video"></i> MP4 İndir
+            </button>
+            <button class="btn btn-audio" onclick="download('audio')">
+                <i class="fas fa-music"></i> MP3 İndir
+            </button>
+        </div>
+
+        <div id="status" style="margin-top: 15px; font-weight: bold;"></div>
+
+        <div class="footer">
+            &copy; 2026 StreamSave - Hızlı ve Güvenli
+        </div>
+    </div>
+
+    <script>
+        function download(type) {
+            const url = document.getElementById('urlInput').value;
+            const status = document.getElementById('status');
+
+            if (!url) {
+                status.innerText = "Lütfen bir link girin!";
+                status.style.color = "#ff4757";
+                return;
+            }
+
+            status.innerText = type === 'video' ? "Video hazırlanıyor..." : "Ses dosyası hazırlanıyor...";
+            status.style.color = "#fff";
+
+            // Not: Gerçek bir indirme işlemi için bir API (yt-dlp gibi) kullanılması gerekir.
+            console.log(`${type} indirme başlatıldı: ${url}`);
+        }
+    </script>
+</body>
+</html>
